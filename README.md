@@ -89,9 +89,9 @@ Duplex reduces sheet count: 2 pages per sheet (ceiling for odd page counts).
 
 ---
 
-## Local Print Daemon — WebSocket Integration
+## Local Print Daemon (`QDocClient`) — WebSocket Integration
 
-The admin browser connects directly to a locally running Python print service via WebSocket. This enables physical printer control without routing print data through the cloud.
+**QDocClient** (created by **Krishnanunni H Pillai**) is a public, license-free Windows desktop companion that connects the admin browser directly to locally installed Windows printers via WebSocket. This enables physical printer control without routing print data through the cloud or requiring per-machine license keys.
 
 ### How it works
 

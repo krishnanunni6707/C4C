@@ -337,9 +337,9 @@ function PrintersTab() {
       <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">QDoc Printer Client</h3>
+            <h3 className="text-sm font-bold text-slate-900">QDoc Printer Client (Public Edition)</h3>
             <p className="mt-1 text-xs text-slate-500">
-              Enter the pairing token from QDoc → Link Account to connect this computer.
+              No license required · Created by Krishnanunni H Pillai. Enter the pairing token from QDoc → Link Account to connect this computer.
             </p>
           </div>
           <form

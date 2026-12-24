@@ -31,8 +31,8 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "Krishnanunni H Pillai",
-    role: "Product Lead",
-    bio: "Builds products that solve real problems. Passionate about student experiences and scalable systems.",
+    role: "Product Lead & Creator of QDocClient",
+    bio: "Creator of the QDocClient desktop print engine. Builds products that solve real problems, focusing on student experiences and scalable systems.",
     photo: undefined, // Drop real photo in /public/team/aarav-nair.jpg and set to "/team/aarav-nair.jpg"
     github: "https://github.com",
     linkedin: "https://linkedin.com",

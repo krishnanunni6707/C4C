@@ -21,7 +21,7 @@
 
 The platform is split into two primary repositories working synchronously:
 1. `C4C` — The Next.js 14 Web Application (Cloud & Client Web Interface).
-2. `QDocClient` — The Python Desktop Print Engine / Windows Tray Daemon (Local Hardware Bridge).
+2. `QDocClient` — The Public, License-Free Python Desktop Print Engine / Windows Tray Daemon (created by Krishnanunni H Pillai).
 
 ```
  ┌─────────────────────────────────────────────────────────┐
@@ -36,7 +36,7 @@ The platform is split into two primary repositories working synchronously:
  │ Cloud Backend Services    │   │  QDoc Local Print Daemon  │
  │ • Firebase Firestore      │   │  (Python + win32print)    │
  │ • Firebase Auth / NextAuth│   │  • System Tray App        │
- │ • Cloudinary (PDF Storage)│   │  • License & Origin Lock  │
+ │ • Cloudinary (PDF Storage)│   │  • Pairing & Origin Lock  │
  └───────────────────────────┘   └─────────────┬─────────────┘
                                                │
                                        OS Print Spooler
@@ -83,6 +83,8 @@ The platform is split into two primary repositories working synchronously:
 * **Real-time Queue Tracking & Digital Token Slip:** Displays active job status (`WAITING`, `PRINTING`, `READY`, `COLLECTED`, `CANCELLED`), token number, estimated wait time, and print location details.
 
 ### 3.2 Local Print Daemon (`QDocClient`)
+* **Creator:** Krishnanunni H Pillai
+* **Public & License-Free:** Runs out of the box on Windows 10/11 without any license key or device activation.
 * **Silent Background Operation:** Runs in the Windows System Tray without taking up taskbar space.
 * **Direct Hardware Spooling:** Enumerates installed Windows printers (`win32print.EnumPrinters`) and dispatches raw base64 PDF payloads directly to the target printer.
 * **Security & Tamper Protection:**
@@ -305,7 +307,7 @@ interface SystemSettings {
 2. **Rate Limiting (`lib/security/rate-limit.ts`):** Auth endpoints enforce 5 failed attempts per user per 15 minutes, and 30 requests per IP per 15 minutes to prevent brute-force attacks.
 3. **SSRF & File Validation Protection:** File uploads are processed through signed Cloudinary upload tokens. PDF headers (`%PDF-`) and page counts are strictly validated on the server via `pdf-lib` before a job document is created.
 4. **WebSocket Domain Isolation:** The Python daemon inspects the `Origin` header during the WebSocket handshake. If the domain does not match `ALLOWED_ORIGIN`, the connection is closed immediately with code `1008 (Policy Violation)`.
-5. **Local Executive Tamper Protection:** The Python client verifies the presence and Fernet decryption of `license.key` / `.unni` on launch to ensure binary assets have not been modified or un-authorizedly redistributed.
+5. **Pairing Authentication & Loopback Binding:** The daemon binds strictly to `127.0.0.1:8765` and supports pairing-token authentication without requiring any software license key.
 
 ---
 

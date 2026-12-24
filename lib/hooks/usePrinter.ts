@@ -2,7 +2,8 @@
  * usePrinter.ts
  *
  * Custom React hook managing a hardened WebSocket connection to the local
- * print daemon (QDocClient), supporting protocol v2, authentication handshakes,
+ * print daemon (QDocClient — Public Edition, created by Krishnanunni H Pillai),
+ * supporting protocol v2, optional/pairing authentication handshakes,
  * exponential backoff with jitter and max attempt caps, request-response
  * correlation, and secure memory cleanup of base64 payloads (P-13).
  */
@@ -308,6 +309,8 @@ export function usePrinter(): UsePrinterReturn {
         } else if (list.length > 0) {
           setTargetPrinter((current) => (current && list.includes(current) ? current : list[0]));
         }
+        setIsAuthenticated(true);
+        setConnectionStatus("connected");
         setIsPrinting(false);
         return;
       }
@@ -408,17 +411,14 @@ export function usePrinter(): UsePrinterReturn {
       if (isUnmountedRef.current) return;
       reconnectAttemptsRef.current = 0;
 
-      // If station auth token is provided, perform handshake
+      // If station auth token is provided, perform handshake; otherwise probe get_printers
+      // directly (works in public/open loopback mode and surfaces UNAUTHENTICATED if pairing is required).
       if (authToken) {
         setConnectionStatus("authenticating");
         send({ action: "auth", token: authToken });
       } else {
-        setConnectionStatus("error");
-        setIsAuthenticated(false);
-        pushNotification(
-          "error",
-          "QDoc pairing token is not configured. Enter it above to authenticate."
-        );
+        setConnectionStatus("connecting");
+        send({ action: "get_printers" });
       }
     };
 
@@ -443,7 +443,7 @@ export function usePrinter(): UsePrinterReturn {
 
       scheduleReconnectRef.current();
     };
-  }, [authToken, handleMessage, pushNotification, send]);
+  }, [authToken, handleMessage, send]);
 
   // Exponential backoff scheduler with capped max attempts and jitter
   const scheduleReconnect = useCallback(() => {

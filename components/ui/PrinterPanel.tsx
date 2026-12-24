@@ -200,7 +200,7 @@ export const PrinterPanel = forwardRef<PrinterPanelHandle, PrinterPanelProps>(
                 Print Service
               </h2>
               <p className="mt-0.5 text-[11px] text-gray-400 leading-none">
-                Local daemon — ws://127.0.0.1:8765
+                QDocClient (Public) — ws://127.0.0.1:8765 · by Krishnanunni H Pillai
               </p>
             </div>
           </div>
